@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRMS Email Templates</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #7c3aed;
+            border-bottom: 3px solid #7c3aed;
+            padding-bottom: 10px;
+        }
+        .template {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .template h3 {
+            color: #495057;
+            margin-top: 0;
+        }
+        .email-content {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 14px;
+            white-space: pre-line;
+            overflow-x: auto;
+        }
+        .copy-btn {
+            background: #7c3aed;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .copy-btn:hover {
+            background: #6d28d9;
+        }
+        .success {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📧 HRMS Email Templates</h1>
+        <p>Quick access to all email templates used in the HR Management System.</p>
+
+        <!-- New Request Template -->
+        <div class="template">
+            <h3>🔔 New Request Notification</h3>
+            <p><strong>Sent to:</strong> nithya.p@aufaittechnologies.com</p>
+            <p><strong>When:</strong> HR submits any request (Salary Hike, Offer Letter, etc.)</p>
+            <div class="email-content" id="new-request">Dear Finance Team,
+
+A new {REQUEST_TYPE} request has been submitted and requires your approval.
+
+Request Details:
+- Request ID: {REQUEST_ID}
+- {CANDIDATE/EMPLOYEE}: {NAME} ({ID})
+- Department: {DEPARTMENT}
+- Amount: {AMOUNT}
+- Submitted On: {SUBMITTED_DATE}
+- Job Title: {JOB_TITLE}
+- Reporting Manager: {REPORTING_MANAGER}
+- Justification: {JUSTIFICATION}
+- Description: {DESCRIPTION}
+- Effective Date: {EFFECTIVE_DATE}
+- Start Date: {START_DATE}
+
+Please review and take appropriate action through the Finance Dashboard.
+
+Best regards,
+HR Management System</div>
+            <button class="copy-btn" onclick="copyToClipboard('new-request')">Copy Template</button>
+            <div class="success" id="new-request-success">✅ Copied to clipboard!</div>
+        </div>
+
+        <!-- Approval Template -->
+        <div class="template">
+            <h3>✅ Request Approved</h3>
+            <p><strong>Sent to:</strong> Employee/Candidate</p>
+            <p><strong>When:</strong> Finance team approves a request</p>
+            <div class="email-content" id="approved">Dear {EMPLOYEE_NAME},
+
+Your {REQUEST_TYPE} request ({REQUEST_ID}) has been approved by the Finance Team.
+
+Request Details:
+- Request ID: {REQUEST_ID}
+- Amount: {AMOUNT}
+- Approved On: {APPROVED_DATE}
+
+The approved amount will be processed according to company policies.
+
+Best regards,
+Finance Team</div>
+            <button class="copy-btn" onclick="copyToClipboard('approved')">Copy Template</button>
+            <div class="success" id="approved-success">✅ Copied to clipboard!</div>
+        </div>
+
+        <!-- Rejection Template -->
+        <div class="template">
+            <h3>❌ Request Rejected</h3>
+            <p><strong>Sent to:</strong> Employee/Candidate</p>
+            <p><strong>When:</strong> Finance team rejects a request</p>
+            <div class="email-content" id="rejected">Dear {EMPLOYEE_NAME},
+
+Your {REQUEST_TYPE} request ({REQUEST_ID}) has been rejected by the Finance Team.
+
+Request Details:
+- Request ID: {REQUEST_ID}
+- Amount: {AMOUNT}
+- Rejected On: {REJECTED_DATE}
+
+Please contact the Finance Team if you have any questions or would like to discuss this decision.
+
+Best regards,
+Finance Team</div>
+            <button class="copy-btn" onclick="copyToClipboard('rejected')">Copy Template</button>
+            <div class="success" id="rejected-success">✅ Copied to clipboard!</div>
+        </div>
+
+        <!-- Quick Reference -->
+        <div class="template">
+            <h3>📋 Quick Reference</h3>
+            <ul>
+                <li><strong>Finance Email:</strong> nithya.p@aufaittechnologies.com</li>
+                <li><strong>Request Types:</strong> Salary Hike, Offer Letter, Travel & Expense, Reimbursement</li>
+                <li><strong>Placeholders:</strong> Use {PLACEHOLDER} format for dynamic content</li>
+                <li><strong>Format:</strong> Plain text emails for maximum compatibility</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function copyToClipboard(elementId) {
+            const element = document.getElementById(elementId);
+            const text = element.textContent;
+            
+            navigator.clipboard.writeText(text).then(function() {
+                // Show success message
+                const successId = elementId + '-success';
+                const successElement = document.getElementById(successId);
+                successElement.style.display = 'block';
+                setTimeout(() => {
+                    successElement.style.display = 'none';
+                }, 2000);
+            }).catch(function(err) {
+                console.error('Could not copy text: ', err);
+                alert('Failed to copy to clipboard');
+            });
+        }
+    </script>
+</body>
+</html>

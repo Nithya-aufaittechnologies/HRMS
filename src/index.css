@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* Hide scrollbar while preserving scroll behavior */
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+/* Brand gradient utilities */
+:root {
+  --brand-from: #6a11cb; /* purple */
+  --brand-to: #ff0076;   /* pink */
+}
+
+.brand-gradient {
+  background-image: linear-gradient(90deg, var(--brand-from), var(--brand-to));
+}
+
+.brand-text-gradient {
+  background-image: linear-gradient(90deg, var(--brand-from), var(--brand-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
